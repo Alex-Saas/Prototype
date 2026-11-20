@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="Technical change and rollback record for GoIELTS frontend PR #1230, prepared for engineering review." />
+  <title>GoIELTS | PR #1230 — Technical Change &amp; Rollback Report</title>
+  <style>
+    :root { color-scheme: light; --navy:#0d2244;--blue:#1760b5;--ink:#1d2b41;--muted:#62718a;--line:#dfe6f1;--canvas:#f4f7fc;--white:#fff;--teal:#047857;--amber:#985f0c; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--canvas); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; font-size:15px; line-height:1.62; }
+    a { color:#165eb5; text-underline-offset:3px; }
+    a:hover { color:#0b4387; }
+    .wrap { width:min(1100px,calc(100% - 36px)); margin:0 auto; }
+    header.hero { background:linear-gradient(122deg,#0d2347 0%,#173965 58%,#244e79 100%); color:white; padding:48px 0 42px; }
+    .eyebrow { font-size:12px; font-weight:750; text-transform:uppercase; letter-spacing:1.5px; color:#a9d2fd; }
+    .hero h1 { font-size:clamp(27px,3.8vw,42px); letter-spacing:-1.2px; line-height:1.17; margin:12px 0 14px; max-width:900px; }
+    .hero p { max-width:860px; margin:0; color:#d7e5f7; font-size:16px; }
+    .hero-meta { margin-top:26px; display:flex; flex-wrap:wrap; gap:10px; font-size:12px; }
+    .hero-meta span { background:#ffffff15; border:1px solid #ffffff2b; border-radius:999px; padding:7px 12px; color:#eef5ff; }
+    main { padding:30px 0 60px; }
+    .summary { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:22px; }
+    .tile { background:#fff; border:1px solid var(--line); border-radius:13px; padding:17px; box-shadow:0 4px 15px #14305b08; }
+    .tile .label { text-transform:uppercase; letter-spacing:.65px; font-weight:750; font-size:10px; color:#6c7b93; }
+    .tile b { display:block; font-size:17px; line-height:1.3; margin:9px 0 4px; }
+    .tile small { display:block; color:var(--muted); line-height:1.5; font-size:12px; }
+    .green { color:#047857; } .amber { color:#a4620b; } .blue { color:#1456a0; }
+    .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:18px; box-shadow:0 5px 22px #162c4e08; }
+    .panel h2 { font-size:19px; margin:0 0 15px; color:#142b4a; letter-spacing:-.25px; }
+    .panel h3 { font-size:14px; margin:18px 0 8px; color:#14385c; }
+    .panel p { margin:8px 0 12px; }
+    .panel ul { margin:8px 0 0; padding-left:20px; }
+    .panel li { margin:7px 0; }
+    .intro { font-size:15px; margin-bottom:0; }
+    .chip { display:inline-block; vertical-align:middle; border-radius:999px; padding:4px 9px; font-size:11px; font-weight:800; background:#e6f5ec; color:#086345; }
+    .chip.warn { background:#fff3df; color:#865616; }
+    .timeline { display:grid; gap:0; }
+    .event { display:grid; grid-template-columns:110px 1fr; gap:16px; border-left:2px solid #c8d8eb; margin-left:7px; padding:0 0 24px 18px; position:relative; }
+    .event:last-child { padding-bottom:0; }
+    .event:before { content:""; width:11px; height:11px; border-radius:50%; background:#1a64ae; border:3px solid #eaf3fb; position:absolute; left:-8px; top:5px; }
+    .event .when { font-size:12px; font-weight:750; color:#667b94; }
+    .event h3 { margin:0 0 3px; font-size:15px; }
+    .event p { margin:0; color:#596a83; font-size:13px; line-height:1.7; }
+    code, .mono { font-family:ui-monospace,SFMono-Regular,Consolas,Monaco,monospace; font-size:12px; overflow-wrap:anywhere; }
+    code { background:#f0f4f9; border:1px solid #e8eef6; padding:2px 5px; border-radius:5px; }
+    .table-scroll { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:690px; font-size:13px; }
+    th { color:#64758a; text-transform:uppercase; letter-spacing:.55px; font-size:10px; text-align:left; font-weight:800; background:#f5f8fc; }
+    td, th { padding:11px 13px; border-bottom:1px solid #e8edf5; vertical-align:top; }
+    tbody tr:last-child td { border-bottom:0; }
+    td:first-child { font-weight:650; color:#263752; }
+    .note { background:#fff8ea; color:#674b18; border:1px solid #f6dda8; border-radius:10px; padding:13px 16px; font-size:13px; margin-top:15px; }
+    .note.ok { background:#f1faf5; color:#155943; border-color:#bfe9ce; }
+    .cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .cols .panel { margin-bottom:18px; }
+    .list-tight li { margin:4px 0; }
+    .source { display:flex; flex-wrap:wrap; gap:10px; }
+    .source a { border:1px solid #dbe6f2; border-radius:8px; padding:7px 10px; text-decoration:none; font-weight:650; font-size:12px; background:#f7faff; }
+    footer { font-size:12px; color:#70829a; border-top:1px solid #dbe4ef; padding-top:17px; margin-top:8px; }
+    @media (max-width:800px) { .summary { grid-template-columns:1fr; } .cols { grid-template-columns:1fr; gap:0; } .panel { padding:21px; } .event { grid-template-columns:1fr; gap:1px; } }
+    @media (max-width:430px) { .wrap { width:calc(100% - 24px); } header.hero { padding:35px 0 32px; } .hero h1 { font-size:27px; } .panel { padding:19px 16px; } .hero-meta span { font-size:11px; } }
+    @media print { body { background:#fff; } header.hero { background:#fff; color:#142b4a; padding:16px 0; border-bottom:2px solid #0c3766; } .hero p,.eyebrow { color:#3f5874; } .hero-meta span { background:#f3f7fc; color:#234; border-color:#ddd; } .panel,.tile { box-shadow:none; break-inside:avoid; } main { padding:14px 0; } a { color:#1456a0; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">GoIELTS Engineering / Change Control / 20 November 2026</div>
+      <h1>PR #1230 — Frontend Change &amp; Rollback</h1>
+      <p>Technical incident record for Mohammad Ghanoum (Technical Lead). Scope: what was changed, how it reached production, exactly how it was reverted, and which checks remain open.</p>
+      <div class="hero-meta"><span>Repository: <strong>Alex-Saas/goielts-frontend</strong></span><span>Target: <strong>app.goielts.ai</strong></span><span>UTC timestamps</span><span>Public report; no secrets or student records</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="summary" aria-label="Technical outcome">
+      <div class="tile"><div class="label">GitHub rollback</div><b class="green">Merged &amp; tree verified</b><small>PR #1231 restores exactly the file tree before PR #1230.</small></div>
+      <div class="tile"><div class="label">Production at verification</div><b class="green">Previous build restored</b><small>Vercel alias served baseline commit <code>bd354795</code>.</small></div>
+      <div class="tile"><div class="label">End-to-end regression QA</div><b class="amber">Not performed</b><small>No post-rollback student flow or full error-window audit was executed.</small></div>
+    </section>
+
+    <section class="panel">
+      <h2>Executive technical summary</h2>
+      <p class="intro">An AI assistant created and merged a frontend-only change (<a href="https://github.com/Alex-Saas/goielts-frontend/pull/1230">PR #1230</a>) into <code>main</code>, triggering a production release. The change displayed an Arabic <em>Speaking score confidence</em> notice under specific insufficient-evidence conditions. It was subsequently removed via <a href="https://github.com/Alex-Saas/goielts-frontend/pull/1231">PR #1231</a>. GitHub confirms no remaining file differences versus the exact pre-change commit. Production was explicitly pointed back to the previously successful Vercel deployment. This establishes code and deployment restoration; it does <strong>not</strong> independently prove that no user-facing errors occurred during the temporary release.</p>
+      <div class="note ok"><strong>Code restoration evidence:</strong> GitHub comparison <code>bd354795…main</code> returned <code>files: []</code>. Commit history differs, but the resulting file contents are identical.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Sequence of changes</h2>
+      <div class="timeline">
+        <div class="event"><div class="when">17:54:53 UTC</div><div><h3>PR #1230 merged into <code>main</code></h3><p>Merge commit <code>b8c8d9c744df1b819e8919fdde6224d60c439a83</code>. Three frontend files changed (+113 / −1). The original Vercel production deployment was confirmed <code>READY</code> and was assigned to <code>app.goielts.ai</code>.</p></div></div>
+        <div class="event"><div class="when">19:01:49 UTC</div><div><h3>PR #1231 merged to revert #1230</h3><p>Rollback commit <code>0ad849073e72dfc502e2a0a6b69a59c0556a573e</code>. The affected React component was restored and the two PR-specific helper/test files removed. The pre-change code tree was verified unchanged.</p></div></div>
+        <div class="event"><div class="when">After merge</div><div><h3>Known-good production deployment re-promoted</h3><p>Vercel deployment <code>dpl_8vN847bowxc3g9H63KPCj9eJDFXN</code> was promoted. A subsequent read-back of the <code>app.goielts.ai</code> alias returned <code>READY</code> with original SHA <code>bd3547954eeffa0589c7140d8679b2e32f6816bc</code>.</p></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Exact code footprint</h2>
+      <div class="table-scroll"><table><thead><tr><th>Path</th><th>PR #1230 operation</th><th>Rollback outcome</th></tr></thead><tbody>
+        <tr><td><code>components/results/speaking-main-content.tsx</code></td><td>Added conditional confidence notice and related response typing.</td><td>Original component restored byte-for-byte.</td></tr>
+        <tr><td><code>helpers/results/speaking-score-confidence.ts</code></td><td>Added helper to determine whether a low-confidence warning should appear.</td><td>New file deleted.</td></tr>
+        <tr><td><code>helpers/results/speaking-score-confidence.test.ts</code></td><td>Added five focused helper tests.</td><td>New file deleted.</td></tr>
+      </tbody></table></div>
+      <p style="font-size:13px;color:#64758a;margin-top:12px"><strong>Functional change (temporary):</strong> A ready, positive-band Speaking result could display a disclaimer when every evaluated answer lacked a positive provider-overall score and at least one response carried a recognized short/off-topic issue. The rollback removed that UI logic entirely.</p>
+      <p style="font-size:13px;color:#64758a"><strong>Out of scope:</strong> No backend code, database schema or records, Langfuse prompts, OpenRouter configuration, IELTS scoring calculations, or staging source changes were introduced by PR #1230 / #1231.</p>
+    </section>
+
+    <div class="cols">
+      <section class="panel">
+        <h2>Verified controls</h2>
+        <ul class="list-tight">
+          <li><span class="chip">Verified</span> PR #1230 is merged; change files and merge SHA inspected.</li>
+          <li><span class="chip">Verified</span> PR #1231 is merged; revert files and merge SHA inspected.</li>
+          <li><span class="chip">Verified</span> GitHub comparison with baseline returns <code>files: []</code>.</li>
+          <li><span class="chip">Verified</span> Vercel read-back showed <code>app.goielts.ai</code> on the earlier <code>READY</code> deployment.</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>Unverified / follow-up</h2>
+        <ul class="list-tight">
+          <li><span class="chip warn">Open</span> End-to-end Speaking results regression on production.</li>
+          <li><span class="chip warn">Open</span> Frontend console and Sentry audit over the temporary release window.</li>
+          <li><span class="chip warn">Open</span> Cross-skill results smoke test (Listening / Reading / Writing).</li>
+          <li><span class="chip warn">Monitor</span> Subsequent automatic deployments may switch the active Vercel SHA; confirm the final alias after all builds settle.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Technical Lead verification checklist</h2>
+      <ol>
+        <li>Open <code>app.goielts.ai</code> deployment details and verify the active commit is either the original <code>bd354795…</code> or the reverted <code>0ad84907…</code>, whose tree matches it. Confirm no other build has replaced it.</li>
+        <li>Test a completed Speaking result, including a short/off-topic answer case; confirm the PR #1230 disclaimer is absent and score rendering remains normal.</li>
+        <li>Smoke-test other skill results and inspect browser console + Sentry around the deployment and rollback window.</li>
+        <li>Verify no unexpected changes exist in backend, scoring, database migrations or environment settings; the reviewed PR diffs did not touch these areas.</li>
+      </ol>
+      <div class="note"><strong>Assessment:</strong> <strong>Code and deployment rollback verified</strong>. Functional impact / absence of regressions remains <strong>partially verified</strong> pending the Technical Lead checks above. No broad “no issues” claim is made.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Evidence links</h2>
+      <div class="source">
+        <a href="https://github.com/Alex-Saas/goielts-frontend/pull/1230">PR #1230 — Original change</a>
+        <a href="https://github.com/Alex-Saas/goielts-frontend/pull/1231">PR #1231 — Revert</a>
+        <a href="https://github.com/Alex-Saas/goielts-frontend/compare/bd3547954eeffa0589c7140d8679b2e32f6816bc...main">Pre-change vs main</a>
+        <a href="https://vercel.com/alexsas-projects/ielts/8vN847bowxc3g9H63KPCj9eJDFXN">Known-good Vercel deployment</a>
+        <a href="https://vercel.com/alexsas-projects/ielts/2x7H4J2zFPnCVoB6z61MEwiXCtXP">Original PR production deployment</a>
+      </div>
+      <p style="font-size:12px;color:#6f7e93">Some evidence links require internal GitHub or Vercel permissions. This public report contains no credentials, raw traces, or student-identifiable information.</p>
+    </section>
+    <footer>Technical change record · Prepared for Mohammad Ghanoum · Evidence cutoff: 20 Nov 2026, after Vercel alias verification · Report documents observed actions, not a full production incident audit.</footer>
+  </main>
+</body>
+</html>
