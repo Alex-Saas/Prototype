@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>GoIELTS | Speaking Part 2 — Interactive flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#06266e;--red:#c8102e;--ink:#111827;--line:#e6e6e6;--paper:#f2f2f2;--font:'IBM Plex Sans Arabic',Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;min-height:100%;font-family:var(--font);color:#151515;background:#fff}button,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #7399da;outline-offset:3px}
+.review{background:#f1f5fc;border-bottom:1px solid #d9e3f3;padding:8px 16px;color:#193967;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;justify-content:center;font-size:12px}
+.review strong{font-size:13px}.review label{display:flex;align-items:center;gap:6px}.review select,.review button{border:1px solid #cdd9ec;background:white;color:#163b74;border-radius:6px;padding:5px 8px;min-height:32px;font-weight:600}.review .start{background:var(--navy);color:#fff;border-color:var(--navy)}.review .label{color:#62748c}.review .state{font-weight:700;font-variant-numeric:tabular-nums}.review-note{width:100%;text-align:center;font-size:11px;color:#52647e;line-height:1.4}
+.app{min-height:calc(100dvh - 78px);display:flex;flex-direction:column;background:#fff}
+.top{height:52px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}.logo{width:100px;height:auto;display:block}.menu{background:none;border:0;padding:6px;color:#111;display:flex}.menu svg{width:26px;height:26px}
+.body{width:min(1215px,calc(100% - 64px));margin:0 auto;flex:1;min-height:0;padding:24px 0 14px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.stage{position:relative;width:100%;height:clamp(380px,calc(100dvh - 290px),570px);min-height:0;overflow:hidden;border-radius:16px;background:#fdfdfd;border:1px solid #ececec}
+.studio{position:absolute;inset:0;overflow:hidden;background:repeating-linear-gradient(90deg,#07101c 0,#0e1d32 5%,#172d4a 7%,#08131f 11%,#07101b 14%);display:grid;place-items:center}.studio:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#7091b226,transparent 54%,#0007);pointer-events:none}
+.examiner-figure{position:absolute;height:80%;width:47%;bottom:8%;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;z-index:1}.examiner-figure svg{width:100%;height:100%;max-width:470px;max-height:440px}.desk{position:absolute;bottom:0;left:17%;right:17%;height:23%;background:linear-gradient(180deg,#a57c65 0 10%,#593323 11% 20%,#44261c 21% 100%);border:1px solid #37241e;transform:perspective(400px) rotateX(6deg);z-index:2}.desk .brand{position:absolute;top:7%;left:50%;transform:translateX(-50%);padding:5px 9px;background:#dfd7c4;border:3px solid #694a37;box-shadow:0 1px 4px #0008}.desk .brand img{width:90px;display:block}
+.media-label{position:absolute;z-index:5;bottom:12px;left:16px;padding:4px 8px;background:#0e192dcc;color:#fff;border-radius:4px;font-size:11px;font-weight:500}.studio.with-caption .media-label{bottom:calc(var(--caption-h,109px) + 8px)}.studio-thumb .media-label{display:none}
+.user-main{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:var(--action-h,109px);background:#fdfdfd}.user-main img{width:min(34%,344px);max-height:75%;object-fit:contain}
+.thumb{position:absolute;top:24px;right:24px;width:213px;height:166px;border-radius:12px;overflow:hidden;z-index:6;background:#fff;display:grid;place-items:center}.thumb>img{width:78%;height:88%;object-fit:contain}.thumb .studio{border-radius:inherit}.thumb .examiner-figure{width:52%;height:90%;bottom:8%}.thumb .desk{left:8%;right:8%;height:23%}.thumb .brand{display:none}
+.caption{--caption-h:109px;position:absolute;left:0;right:0;bottom:0;min-height:var(--caption-h);padding:16px 24px;background:rgba(14,25,45,.8);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;z-index:4;font-size:20px;line-height:28px;font-weight:700;text-wrap:balance}
+.card{position:absolute;left:24px;top:24px;z-index:7;width:min(361px,39%);max-height:calc(100% - 48px);overflow:auto;background:#f2f2f2;border:1px solid #b1b1b1;border-radius:12px;padding:16px;font-size:16px;line-height:1.5}.card h2{margin:0 0 14px;font-size:17px;font-weight:700}.prompt{background:#fff;border-radius:10px;padding:16px;font-size:15px;line-height:1.48}.prompt p{margin:0}.prompt ul{margin:3px 0;padding-left:20px}.timer{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--red);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;margin:14px 0 0}.timer svg{width:16px;height:16px;stroke:var(--navy)}
+.record-timer{position:absolute;top:24px;left:24px;z-index:8;margin:0}.action-band{position:absolute;left:0;right:0;bottom:0;min-height:109px;background:#f5f6f3;display:flex;align-items:center;justify-content:center;z-index:4}.primary{background:#052269;border:0;color:#fff;border-radius:8px;min-width:168px;min-height:48px;padding:10px 24px;font-weight:700}.record-indicator{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:#9d1130}.record-indicator i{width:9px;height:9px;border-radius:50%;background:#c8102e;animation:blink 1.3s infinite}@keyframes blink{50%{opacity:.35}}
+.wave{height:85px;flex:none;max-width:946px;width:100%;margin:auto;display:flex;align-items:center;justify-content:center;gap:5px;position:relative}.bars{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;max-width:420px;min-width:0;overflow:hidden}.bars span{display:block;width:4px;flex:none;border-radius:3px;background:var(--navy);height:var(--h);opacity:.96;transform-origin:center}.bars span.faded{background:#ddd}.wave.running .bars span{animation:pulse .85s alternate infinite ease-in-out;animation-delay:var(--d)}@keyframes pulse{from{transform:scaleY(.45)}to{transform:scaleY(1)}}.wave .circle{flex:none;position:relative;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:#052269;color:#fff;border:6px solid #f0f1f5;box-shadow:0 0 0 1px #d3a0ac,0 4px 13px #ad18332c}.circle svg{width:36px;height:36px;stroke:white;fill:none;stroke-width:1.8}.wave.recording .circle{background:#9b0d2b;box-shadow:0 0 0 1px #d7a0aa,0 0 0 8px #c8102e18}.wave.idle .circle{background:#71809b}.wave.idle .bars span{background:#d7dbe2}
+.foot{background:#e5e5e5;flex:none;padding:10px 0}.foot-inner{width:min(1215px,calc(100% - 64px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.parts,.footer-actions{display:flex;gap:16px;align-items:center}.part{display:flex;justify-content:center;align-items:center;min-width:120px;height:48px;border-radius:7px;background:white;border:1px solid #d0e4d5;font-weight:700;font-size:16px}.part.active{border-color:#ed4760;color:var(--red)}.plain{background:#f5f5f5;border:1px solid #ccc;min-height:48px;min-width:48px;padding:0 14px;color:#111;font-weight:700}.plain svg{width:16px;height:16px;vertical-align:middle}.exit{min-width:96px}
+.dialog{border:1px solid #d6e0ed;border-radius:12px;padding:24px;max-width:min(390px,90vw);color:#142c64}.dialog::backdrop{background:#14243c66}.dialog h2{margin:0 0 8px}.dialog p{color:#58677c}.dialog .row{display:flex;justify-content:flex-end;gap:10px}
+.info{background:#f7f9fc;border-top:1px solid #e3e8f0;color:#4f607a;padding:12px 16px;font-size:12px;line-height:1.5}.info summary{font-weight:700;cursor:pointer;color:#1e3767}.info ul{margin:8px 0 0;padding-left:20px}.info a{color:#1e477f}
+@media(max-width:900px){.body,.foot-inner{width:calc(100% - 32px)}.stage{height:clamp(360px,calc(100dvh - 270px),570px)}.thumb{width:145px;height:113px;top:16px;right:16px}.card{left:16px;top:16px;width:37%;padding:12px;font-size:14px}.prompt{padding:12px;font-size:13px}.caption{font-size:17px;line-height:24px;min-height:90px}.part{min-width:90px}.wave .circle{width:66px;height:66px}.wave{height:72px}}
+@media(max-width:600px){.review{justify-content:flex-start;gap:5px 8px;padding:6px 10px}.review strong{width:100%;font-size:12px}.review-note{font-size:10px;text-align:left}.review label{font-size:11px}.review select,.review button{font-size:11px;min-height:30px}.review .label{display:none}.top{height:50px;padding:0 16px}.logo{width:78px}.top .menu{display:none}.app{min-height:calc(100dvh - 112px)}.body{width:calc(100% - 32px);padding:24px 0 4px;gap:16px;justify-content:flex-start}.stage{height:clamp(295px,48dvh,359px);border-radius:12px;flex:none}.studio .examiner-figure{width:78%;height:81%;bottom:11%}.studio .desk{left:0;right:0;height:23%}.studio .desk img{width:66px}.thumb{top:8px;right:8px;width:95px;height:74px;border-radius:8px}.thumb .studio .examiner-figure{width:55%;height:87%}.thumb .desk{left:8%;right:8%}.caption{--caption-h:72px;min-height:72px;padding:8px 10px;font-size:14px;line-height:21px}.media-label{font-size:9px;bottom:8px;left:8px}.studio.with-caption .media-label{bottom:80px}.user-main{padding-bottom:72px}.user-main img{width:64%;max-height:65%}.action-band{min-height:72px}.primary{min-height:44px;font-size:14px}.record-timer{top:10px;left:12px;font-size:12px}.wave{height:46px;gap:3px;max-width:330px}.bars{gap:3px}.bars span{width:2px;height:calc(var(--h) * .45)}.wave .circle{width:38px;height:38px;border-width:3px;box-shadow:0 0 0 1px #d3a0ac,0 2px 5px #ad18332c}.wave .circle svg{width:21px;height:21px}.card{position:relative;left:auto;top:auto;width:100%;max-height:none;overflow:visible;padding:14px;font-size:13px}.card h2{font-size:13px;margin:0 0 14px}.prompt{font-size:12px;padding:14px;line-height:1.55}.timer{font-size:13px}.foot{padding:10px 0}.foot-inner{width:calc(100% - 32px);gap:8px}.parts{gap:4px;flex:1}.part{flex:1;min-width:0;height:46px;font-size:13px;padding:0 8px;white-space:nowrap}.footer-actions{gap:4px}.plain{min-width:46px;min-height:46px;padding:0 9px;font-size:14px}.exit{min-width:61px}.info{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body>
+<section class="review" aria-label="Prototype review controls"><strong>Speaking Part 2 · UX walkthrough</strong><label>Mode <select id="mode"><option value="training">Training</option><option value="exam">Exam</option></select></label><label>Timers <select id="speed"><option value="10">10× demo</option><option value="1">1× real time</option></select></label><button class="start" id="start">Start walkthrough</button><label>Inspect <select id="inspect"><option value="">Live flow</option></select></label><label><input id="voice" type="checkbox"> Demo voice</label><span class="state" id="reviewState"></span><div class="review-note">Reviewer controls only · Simulated examiner clips and microphone, no real test, camera or audio capture. Timer values always represent exam seconds.</div></section>
+<div class="app" id="app" data-stage="intro" data-mode="training" data-recording="false">
+<header class="top"><img class="logo" alt="GoIELTS" src="https://app.goielts.ai/logo-lg.svg"><button class="menu" id="menu" aria-label="Options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></header>
+<main class="body" aria-label="Speaking test preview">
+<section class="stage" id="stage" aria-label="Examiner and student view">
+<div class="studio" id="studio"></div>
+<div class="user-main" id="student" hidden><img src="https://app.goielts.ai/speaker-avatar-transparent.png" alt="Student avatar"></div>
+<div class="thumb" id="thumb"></div>
+<div class="caption" id="caption" hidden></div>
+<div id="recordTimer" class="timer record-timer" hidden></div>
+<div id="actionBand" class="action-band" hidden><button id="continue" class="primary" hidden>Continue</button><span id="recordIndicator" class="record-indicator" hidden><i></i>Recording in progress</span></div>
+<article class="card" id="card" hidden><h2>Part 2: Topic Card</h2><div class="prompt"><p><strong>Describe a book that made you think.</strong></p><p>You should say:</p><ul><li>what the book was</li><li>when you read it</li><li>what it was about</li></ul><p><strong>and explain why it made you think.</strong></p></div><p class="timer" id="prepTimer"></p></article>
+</section>
+<div class="wave idle" id="wave" aria-label="Examiner or microphone status"><div class="bars" id="leftBars"></div><div class="circle" id="waveIcon"></div><div class="bars" id="rightBars"></div></div>
+<div id="mobileCard"></div>
+</main>
+<footer class="foot"><div class="foot-inner"><div class="parts" aria-label="Speaking part progress"><span class="part">Part 1</span><span class="part active" id="part2" aria-current="step">Part 2</span><span class="part" id="part3">Part 3</span></div><div class="footer-actions"><button class="plain" id="mute" aria-label="Mute demo voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button><button class="plain exit" id="exit">Exit</button></div></div></footer>
+</div>
+<details class="info"><summary>Implementation & QA notes (not part of learner UI)</summary><ul><li>Fixed examiner introduction → explicit Continue (no recorded response) → topic narration → preparation → start instructions → recording → closing instruction → Part 3.</li><li>Training captions are synchronized to each simulated sentence, Exam hides captions. Both modes share exactly the same transition rules and topic card.</li><li>Preparation starts only after narration ends, and recording starts only after the start instruction ends. The card disappears when preparation ends (before the instruction clip, as in the approved Figma frames). No early recording finish or navigation to Part 3. Timer expiry ends recording, then the closing clip completes before Part 3.</li><li>The 60s clock is displayed at 01:00 during the topic narration but does not count down. Neither assessment timer runs during a clip.</li><li>Simulated question, generic examiner illustration, optional browser text-to-speech, simulated recorder and waveform; no media recording or upload. Real video files, exact subtitle timestamps, hardware and error/recovery behavior must be validated during implementation.</li><li>Reference: approved September 21, 2026 Figma Speaking Part 2 V2, with subsequent product decisions for confirmation, captions and no early completion.</li></ul></details>
+<dialog id="dialog" class="dialog"><h2>Exit the preview?</h2><p>This is a prototype. No test answers will be saved.</p><div class="row"><button class="plain" id="stay">Stay</button><button class="primary" id="confirmExit">Exit preview</button></div></dialog>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const clock='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const speaker='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12-1a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></svg>';
+const mic='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>';
+const studio='<div class="examiner-figure"><svg viewBox="0 0 240 260" role="img" aria-label="Illustrative examiner placeholder"><path d="M31 259V184Q31 151 81 138L100 126H140L159 138Q209 151 209 184V259Z" fill="#101927" stroke="#26374c" stroke-width="2"/><path d="M91 144L120 173 149 144 143 235H97Z" fill="#722d39"/><path d="M82 145L105 158 120 180 96 232 72 161Z" fill="#243040"/><path d="M158 145L135 158 120 180 144 232 168 161Z" fill="#243040"/><path d="M105 105H135V142Q120 155 105 142Z" fill="#c6a287"/><ellipse cx="120" cy="82" rx="42" ry="54" fill="#d7b69b"/><path d="M79 76Q67 25 112 21Q157 17 163 57L161 78 152 65 150 47Q113 57 91 48L89 72Z" fill="#2b2c30"/><path d="M100 81h7m26 0h7" stroke="#37404c" stroke-width="3" stroke-linecap="round"/><path d="M114 104q6 3 12 0" stroke="#946f5f" stroke-width="2" fill="none"/></svg></div><div class="desk"><div class="brand"><img src="https://app.goielts.ai/logo-lg.svg" alt=""></div></div><span class="media-label">Examiner · simulated clip</span>';
+$('studio').innerHTML=studio;
+const studentImg='<img src="https://app.goielts.ai/speaker-avatar-transparent.png" alt="Student avatar">';
+const examinerThumb='<div class="studio studio-thumb">'+studio+'</div>';
+const clips={
+ intro:["Now, I’m going to give you a topic, and I’d like you to talk about it for one to two minutes.","Before you talk, you’ll have one minute to think about what you’re going to say.","You can make some notes if you wish. Do you understand?"],
+ topic:["Here is your topic. I’d like you to describe a book that made you think."],
+ cue:["All right. Remember, you have one to two minutes for this, so don’t worry if I stop you.","I’ll tell you when the time is up. Can you start speaking now, please?"],
+ closing:["Thank you. That’s the end of Part 2. Now, let’s move on to Part 3.","I’d like to ask you some more general questions."],
+ part3:["Do you think reading is as important today as it was in the past?"]
+};
+const stages=[['intro','1 · Introduction'],['confirm','2 · Acknowledge'],['topic','3 · Topic narration'],['prep','4 · Preparation'],['cue','5 · Start instruction'],['record','6 · Recording'],['closing','7 · Closing instruction'],['part3','8 · Part 3']];
+const next={intro:'confirm',confirm:'topic',topic:'prep',prep:'cue',cue:'record',record:'closing',closing:'part3'};
+for(const [value,label] of stages){const o=document.createElement('option');o.value=value;o.textContent=label;$('inspect').append(o)}
+let stage='intro',mode='training',running=false,paused=false,muted=false,remaining=0,line=0,last=0,elapsed=0,clipDuration=0,frame=0,generation=0,utterance=null,clipDone=false,inspecting=false;
+let thumbType='';
+const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const seconds=()=>Math.max(0,Math.ceil(remaining));
+const isClip=()=>Object.hasOwn(clips,stage);
+function cancelVoice(){generation++;utterance=null;if('speechSynthesis'in window)window.speechSynthesis.cancel()}
+function stopFrame(){cancelAnimationFrame(frame);frame=0;last=0}
+function barSet(id,reverse){const heights=[9,17,25,11,34,17,13,42,29,48,20,36,13,29,43,21,8,23,51,28,39,18,46,31,21,55,38,25,44,13,36,28,54,22,40];const a=reverse?[...heights].reverse():heights;$(id).innerHTML=a.map((h,i)=>'<span class="'+((reverse?i>a.length-11:i<11)?'faded':'')+'" style="--h:'+h+'px;--d:-'+(i%9)*.11+'s"></span>').join('')}
+barSet('leftBars',false);barSet('rightBars',true);
+function update(){
+ const isStudent=stage==='confirm'||stage==='record',showCard=stage==='topic'||stage==='prep',captionOn=mode==='training'&&isClip();
+ $('app').dataset.stage=stage;$('app').dataset.mode=mode;$('app').dataset.recording=String(stage==='record'&&running&&!paused);
+ $('studio').hidden=isStudent;$('studio').classList.toggle('with-caption',captionOn);$('student').hidden=!isStudent;
+ const wanted=isStudent?'examiner':'student';if(wanted!==thumbType){$('thumb').innerHTML=isStudent?examinerThumb:studentImg;thumbType=wanted}
+ $('caption').hidden=!captionOn;$('caption').textContent=captionOn?clips[stage][line]:'';
+ $('card').hidden=!showCard;$('prepTimer').innerHTML=clock+'<span>Time to think '+fmt(stage==='topic'?60:seconds())+'</span>';
+ $('recordTimer').hidden=stage!=='record';$('recordTimer').innerHTML=clock+'<span>You Have '+fmt(seconds())+'</span>';
+ $('actionBand').hidden=!isStudent;$('continue').hidden=stage!=='confirm';$('continue').disabled=stage!=='confirm'||!running||paused||inspecting;
+ $('recordIndicator').hidden=stage!=='record';$('recordIndicator').lastChild.textContent=paused?'Recording paused':running?'Recording in progress':'Recording preview';
+ $('wave').className='wave '+(stage==='record'?'recording':!isClip()?'idle':'')+(running&&!paused&&(isClip()||stage==='record')?' running':'');
+ $('waveIcon').innerHTML=stage==='record'?mic:speaker;
+ $('part2').classList.toggle('active',stage!=='part3');$('part3').classList.toggle('active',stage==='part3');
+ if(stage==='part3'){$('part2').removeAttribute('aria-current');$('part3').setAttribute('aria-current','step')}else{$('part3').removeAttribute('aria-current');$('part2').setAttribute('aria-current','step')}
+ $('reviewState').textContent=stages.find(s=>s[0]===stage)[1]+(inspecting?' · snapshot':paused?' · paused':!running?' · preview':'');
+ $('start').textContent=running?'Restart walkthrough':'Start walkthrough';
+ const target=matchMedia('(max-width:600px)').matches?$('mobileCard'):$('stage');if($('card').parentNode!==target)target.append($('card'));
+}
+function duration(text){return Number($('speed').value)===1?Math.max(3,text.split(/\s+/).length/2.6):Math.max(2.2,text.split(/\s+/).length/7)}
+function beginLine(){
+ elapsed=0;clipDone=false;clipDuration=duration(clips[stage][line]);update();
+ if(!$('voice').checked||muted||!('speechSynthesis'in window)||!running||paused)return;
+ const mine=++generation;try{const u=new SpeechSynthesisUtterance(clips[stage][line]);u.lang='en-GB';u.rate=1;utterance=u;clipDuration=Math.max(clipDuration,clips[stage][line].split(/\s+/).length/2.1+4);u.onend=()=>{if(mine===generation)clipDone=true};u.onerror=()=>{if(mine===generation)clipDone=true};window.speechSynthesis.speak(u)}catch{clipDone=true}
+}
+function enter(s){cancelVoice();stage=s;line=0;elapsed=0;clipDone=false;remaining=s==='prep'?60:s==='record'?120:0;last=0;update();if(isClip()&&running&&!paused)beginLine()}
+function advance(){if(next[stage])enter(next[stage]);else{running=false;stopFrame();cancelVoice();update()}}
+function tick(now){if(!running||paused||inspecting){frame=0;return}if(!last)last=now;const delta=Math.max(0,(now-last)/1000);last=now;
+ if(stage==='prep'||stage==='record'){const prev=seconds();remaining=Math.max(0,remaining-delta*Number($('speed').value));if(remaining===0){advance()}else if(seconds()!==prev)update()}
+ else if(isClip()){elapsed+=delta;if(clipDone||elapsed>=clipDuration){cancelVoice();if(line+1<clips[stage].length){line++;beginLine()}else advance()}}
+ if(running&&!paused)frame=requestAnimationFrame(tick)
+}
+function restart(){stopFrame();cancelVoice();paused=false;inspecting=false;running=true;$('inspect').value='';enter('intro');frame=requestAnimationFrame(tick)}
+$('start').addEventListener('click',restart);
+$('continue').addEventListener('click',()=>{if(stage==='confirm'&&running&&!paused&&!inspecting)advance()});
+$('mode').addEventListener('change',()=>{mode=$('mode').value;update()});
+$('speed').addEventListener('change',()=>{last=0;update()});
+$('inspect').addEventListener('change',()=>{const s=$('inspect').value;if(!s){restart();return}stopFrame();cancelVoice();running=false;paused=false;inspecting=true;enter(s)});
+$('voice').addEventListener('change',()=>{if(!$('voice').checked)cancelVoice()});
+$('mute').addEventListener('click',()=>{muted=!muted;$('mute').setAttribute('aria-pressed',String(muted));$('mute').setAttribute('aria-label',muted?'Unmute demo voice':'Mute demo voice');if(muted)cancelVoice()});
+function openExit(){if($('dialog').open)return;paused=running;stopFrame();cancelVoice();update();$('dialog').showModal()}
+$('exit').addEventListener('click',openExit);$('menu').addEventListener('click',openExit);
+function stay(){if($('dialog').open)$('dialog').close();const was=paused;paused=false;last=0;update();if(was&&running){if(isClip())beginLine();frame=requestAnimationFrame(tick)}}
+$('stay').addEventListener('click',stay);$('dialog').addEventListener('cancel',e=>{e.preventDefault();stay()});
+$('confirmExit').addEventListener('click',()=>{$('dialog').close();running=false;paused=false;inspecting=false;stopFrame();cancelVoice();$('inspect').value='';enter('intro')});
+document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden)cancelVoice()});
+window.addEventListener('resize',update);
+enter('intro');
+})();
+</script></body></html>
