@@ -30,27 +30,28 @@
 @media(max-width:900px){.body,.foot-inner{width:calc(100% - 32px)}.stage{height:clamp(360px,calc(100dvh - 270px),570px)}.thumb{width:145px;height:113px;top:16px;right:16px}.card{left:16px;top:16px;width:37%;padding:12px;font-size:14px}.prompt{padding:12px;font-size:13px}.caption{font-size:17px;line-height:24px;min-height:90px}.part{min-width:90px}.wave .circle{width:66px;height:66px}.wave{height:72px}}
 @media(max-width:600px){.review{justify-content:flex-start;gap:5px 8px;padding:6px 10px}.review strong{width:100%;font-size:12px}.review-note{font-size:10px;text-align:left}.review label{font-size:11px}.review select,.review button{font-size:11px;min-height:30px}.review .label{display:none}.top{height:50px;padding:0 16px}.logo{width:78px}.top .menu{display:none}.app{min-height:calc(100dvh - 112px)}.body{width:calc(100% - 32px);padding:24px 0 4px;gap:16px;justify-content:flex-start}.stage{height:clamp(295px,48dvh,359px);border-radius:12px;flex:none}.studio .examiner-figure{width:78%;height:81%;bottom:11%}.studio .desk{left:0;right:0;height:23%}.studio .desk img{width:66px}.thumb{top:8px;right:8px;width:95px;height:74px;border-radius:8px}.thumb .studio .examiner-figure{width:55%;height:87%}.thumb .desk{left:8%;right:8%}.caption{--caption-h:72px;min-height:72px;padding:8px 10px;font-size:14px;line-height:21px}.media-label{font-size:9px;bottom:8px;left:8px}.studio.with-caption .media-label{bottom:80px}.user-main{padding-bottom:72px}.user-main img{width:64%;max-height:65%}.action-band{min-height:72px}.primary{min-height:44px;font-size:14px}.record-timer{top:10px;left:12px;font-size:12px}.wave{height:46px;gap:3px;max-width:330px}.bars{gap:3px}.bars span{width:2px;height:calc(var(--h) * .45)}.wave .circle{width:38px;height:38px;border-width:3px;box-shadow:0 0 0 1px #d3a0ac,0 2px 5px #ad18332c}.wave .circle svg{width:21px;height:21px}.card{position:relative;left:auto;top:auto;width:100%;max-height:none;overflow:visible;padding:14px;font-size:13px}.card h2{font-size:13px;margin:0 0 14px}.prompt{font-size:12px;padding:14px;line-height:1.55}.timer{font-size:13px}.foot{padding:10px 0}.foot-inner{width:calc(100% - 32px);gap:8px}.parts{gap:4px;flex:1}.part{flex:1;min-width:0;height:46px;font-size:13px;padding:0 8px;white-space:nowrap}.footer-actions{gap:4px}.plain{min-width:46px;min-height:46px;padding:0 9px;font-size:14px}.exit{min-width:61px}.info{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.examiner-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;background:#0e192d}.thumb .examiner-video{object-fit:cover}.media-status{font-size:11px;color:#52647e;font-weight:600}.media-alert{position:absolute;z-index:9;left:50%;top:50%;transform:translate(-50%,-50%);width:min(350px,82%);border:1px solid #dce4f2;border-radius:12px;background:#fff;padding:14px;text-align:center;color:#193967;box-shadow:0 6px 26px #001a3b38;font-size:14px;line-height:1.5}.media-alert button{margin:8px 4px 0;min-height:40px;padding:7px 12px;border-radius:7px;background:#052269;color:white;border:0;font-weight:600}.media-alert button.secondary{background:#f0f4fa;color:#193967;border:1px solid #cdd9ec}.studio.has-real .examiner-figure,.studio.has-real .desk,.studio.has-real .media-label{visibility:hidden}.studio.has-real{background:#0e192d}.review .media-status{white-space:normal}
 </style></head>
 <body>
-<section class="review" aria-label="Prototype review controls"><strong>Speaking Part 2 · UX walkthrough</strong><label>Mode <select id="mode"><option value="training">Training</option><option value="exam">Exam</option></select></label><label>Timers <select id="speed"><option value="10">10× demo</option><option value="1">1× real time</option></select></label><button class="start" id="start">Start walkthrough</button><label>Inspect <select id="inspect"><option value="">Live flow</option></select></label><label><input id="voice" type="checkbox"> Demo voice</label><span class="state" id="reviewState"></span><div class="review-note">Reviewer controls only · Simulated examiner clips and microphone, no real test, camera or audio capture. Timer values always represent exam seconds.</div></section>
+<section class="review" aria-label="Prototype review controls"><strong>Speaking Part 2 · UX walkthrough</strong><label>Mode <select id="mode"><option value="training">Training</option><option value="exam">Exam</option></select></label><label>Timers <select id="speed"><option value="10">10× demo</option><option value="1">1× real time</option></select></label><button class="start" id="start">Start walkthrough</button><label>Inspect <select id="inspect"><option value="">Live flow</option></select></label><label>Media <select id="mediaMode"><option value="original">Original videos</option><option value="demo">Demo simulation</option></select></label><label id="voiceLabel" hidden><input id="voice" type="checkbox"> Demo voice</label><span id="mediaStatus" class="media-status" aria-live="polite"></span><span class="state" id="reviewState"></span><div class="review-note">Reviewer controls only · Original videos play at normal speed; the speed setting affects only the exam timers. Microphone and recording are simulated. If an asset is unavailable, playback waits for a retry or explicit demo fallback.</div></section>
 <div class="app" id="app" data-stage="intro" data-mode="training" data-recording="false">
 <header class="top"><img class="logo" alt="GoIELTS" src="https://app.goielts.ai/logo-lg.svg"><button class="menu" id="menu" aria-label="Options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></header>
 <main class="body" aria-label="Speaking test preview">
 <section class="stage" id="stage" aria-label="Examiner and student view">
-<div class="studio" id="studio"></div>
+<div class="studio" id="studio"></div><div id="mediaAlert" class="media-alert" hidden><strong id="mediaAlertTitle">Video unavailable</strong><div id="mediaAlertText"></div><button id="retryVideo">Play / retry video</button><button id="useDemo" class="secondary">Use demo clip</button></div>
 <div class="user-main" id="student" hidden><img src="https://app.goielts.ai/speaker-avatar-transparent.png" alt="Student avatar"></div>
 <div class="thumb" id="thumb"></div>
 <div class="caption" id="caption" hidden></div>
 <div id="recordTimer" class="timer record-timer" hidden></div>
 <div id="actionBand" class="action-band" hidden><button id="continue" class="primary" hidden>Continue</button><span id="recordIndicator" class="record-indicator" hidden><i></i>Recording in progress</span></div>
-<article class="card" id="card" hidden><h2>Part 2: Topic Card</h2><div class="prompt"><p><strong>Describe a book that made you think.</strong></p><p>You should say:</p><ul><li>what the book was</li><li>when you read it</li><li>what it was about</li></ul><p><strong>and explain why it made you think.</strong></p></div><p class="timer" id="prepTimer"></p></article>
+<article class="card" id="card" hidden><h2>Part 2: Topic Card</h2><div class="prompt"><p><strong>Describe a book that you enjoyed reading because you had to think a lot.</strong></p><p>You should say:</p><ul><li>what this book was</li><li>why you decided to read it</li><li>what reading this book made you think about</li></ul><p><strong>and explain why you enjoyed reading this book.</strong></p></div><p class="timer" id="prepTimer"></p></article>
 </section>
 <div class="wave idle" id="wave" aria-label="Examiner or microphone status"><div class="bars" id="leftBars"></div><div class="circle" id="waveIcon"></div><div class="bars" id="rightBars"></div></div>
 <div id="mobileCard"></div>
 </main>
 <footer class="foot"><div class="foot-inner"><div class="parts" aria-label="Speaking part progress"><span class="part">Part 1</span><span class="part active" id="part2" aria-current="step">Part 2</span><span class="part" id="part3">Part 3</span></div><div class="footer-actions"><button class="plain" id="mute" aria-label="Mute demo voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button><button class="plain exit" id="exit">Exit</button></div></div></footer>
 </div>
-<details class="info"><summary>Implementation & QA notes (not part of learner UI)</summary><ul><li>Fixed examiner introduction → explicit Continue (no recorded response) → topic narration → preparation → start instructions → recording → closing instruction → Part 3.</li><li>Training captions are synchronized to each simulated sentence, Exam hides captions. Both modes share exactly the same transition rules and topic card.</li><li>Preparation starts only after narration ends, and recording starts only after the start instruction ends. The card disappears when preparation ends (before the instruction clip, as in the approved Figma frames). No early recording finish or navigation to Part 3. Timer expiry ends recording, then the closing clip completes before Part 3.</li><li>The 60s clock is displayed at 01:00 during the topic narration but does not count down. Neither assessment timer runs during a clip.</li><li>Simulated question, generic examiner illustration, optional browser text-to-speech, simulated recorder and waveform; no media recording or upload. Real video files, exact subtitle timestamps, hardware and error/recovery behavior must be validated during implementation.</li><li>Reference: approved September 21, 2026 Figma Speaking Part 2 V2, with subsequent product decisions for confirmation, captions and no early completion.</li></ul></details>
+<details class="info"><summary>Implementation & QA notes (not part of learner UI)</summary><ul><li>Fixed examiner introduction → explicit Continue (no recorded response) → topic narration → preparation → start instructions → recording → closing instruction → Part 3.</li><li>Training captions follow video playback; the sample question uses the stored subtitle timestamps. The three shared clips use approximate sentence boundaries until their exact timestamps are verified. Exam hides captions. Both modes share exactly the same transition rules and topic card.</li><li>Preparation starts only after narration ends, and recording starts only after the start instruction ends. The card disappears when preparation ends (before the instruction clip, as in the approved Figma frames). No early recording finish or navigation to Part 3. Timer expiry ends recording, then the closing clip completes before Part 3.</li><li>The 60s clock is displayed at 01:00 during the topic narration but does not count down. Neither assessment timer runs during a clip.</li><li>Original-video mode embeds the real GoIELTS question and first Part 3 question; shared instruction videos are loaded from the prototype folder when present. The three expected filenames are 01_Intro_Rules.mp4, 03_Start_Cue.mp4, and speaking_transition_part2_to_part3.mp4.mp4. Missing/blocked media never automatically advances. Explicit demo fallback uses the illustrative examiner and optional synthetic voice. No microphone recording or upload. Fixed-clip caption timestamps and hardware behavior require QA.</li><li>Reference: approved September 21, 2026 Figma Speaking Part 2 V2, with subsequent product decisions for confirmation, captions and no early completion.</li></ul></details>
 <dialog id="dialog" class="dialog"><h2>Exit the preview?</h2><p>This is a prototype. No test answers will be saved.</p><div class="row"><button class="plain" id="stay">Stay</button><button class="primary" id="confirmExit">Exit preview</button></div></dialog>
 <script>
 (function(){
@@ -65,16 +66,68 @@ const studentImg='<img src="https://app.goielts.ai/speaker-avatar-transparent.pn
 const examinerThumb='<div class="studio studio-thumb">'+studio+'</div>';
 const clips={
  intro:["Now, I’m going to give you a topic, and I’d like you to talk about it for one to two minutes.","Before you talk, you’ll have one minute to think about what you’re going to say.","You can make some notes if you wish. Do you understand?"],
- topic:["Here is your topic. I’d like you to describe a book that made you think."],
+ topic:["Here is your paper and pencil for making notes. And here is your topic.","Describe a book that you enjoyed reading because you had to think a lot.","You should say what this book was, why you decided to read it, what reading this book made you think about, and explain why you enjoyed reading this book."],
  cue:["All right. Remember, you have one to two minutes for this, so don’t worry if I stop you.","I’ll tell you when the time is up. Can you start speaking now, please?"],
  closing:["Thank you. That’s the end of Part 2. Now, let’s move on to Part 3.","I’d like to ask you some more general questions."],
- part3:["Do you think reading is as important today as it was in the past?"]
+ part3:["What are the most popular types of children’s books in your country?"]
 };
 const stages=[['intro','1 · Introduction'],['confirm','2 · Acknowledge'],['topic','3 · Topic narration'],['prep','4 · Preparation'],['cue','5 · Start instruction'],['record','6 · Recording'],['closing','7 · Closing instruction'],['part3','8 · Part 3']];
 const next={intro:'confirm',confirm:'topic',topic:'prep',prep:'cue',cue:'record',record:'closing',closing:'part3'};
 for(const [value,label] of stages){const o=document.createElement('option');o.value=value;o.textContent=label;$('inspect').append(o)}
 let stage='intro',mode='training',running=false,paused=false,muted=false,remaining=0,line=0,last=0,elapsed=0,clipDuration=0,frame=0,generation=0,utterance=null,clipDone=false,inspecting=false;
 let thumbType='';
+const video=document.createElement('video');video.className='examiner-video';video.playsInline=true;video.preload='metadata';video.hidden=true;video.setAttribute('aria-label','Examiner video');$('studio').append(video);
+const videoSources={
+ intro:['./01_Intro_Rules.mp4','./01-Intro-Rules.mp4'],
+ topic:['https://app.goielts.ai/api/video/speaking_avatar/8dIUlHSmgLOlzfKCgcAWmjkEdvhnghe6TFJVNi2Q.mp4'],
+ cue:['./03_Start_Cue.mp4','./03-Start-Cue.mp4'],
+ closing:['./speaking_transition_part2_to_part3.mp4.mp4','./speaking-transition-part2-to-part3-mp4.mp4'],
+ part3:['https://app.goielts.ai/api/video/speaking_avatar/QCqONfkRB0WPcgcGcWgJoVFj3IYjlH5whMFvjesA.mp4']
+};
+const topicCaptions=[
+ [0,2.159,'Here is your paper and pencil for making'],
+ [2.159,5.68,'notes. And here is your topic.'],
+ [5.68,8.32,'Describe a book that you enjoyed reading'],
+ [8.32,10.08,'because you had to think a lot. You'],
+ [10.08,14.08,'should say what this book was, why you'],
+ [14.08,17.84,'decided to read it. Um, what did reading'],
+ [17.84,20.24,'this book made you think about? and'],
+ [20.24,30.11,'explain why you enjoyed reading this book.']
+];
+let mediaMode='original',realActive=false,sourceIndex=0,videoStage='',mediaMessage='',fallbackStage='',videoLoadId=0;
+const originalStage=()=>mediaMode==='original'&&isClip()&&fallbackStage!==stage;
+function captionText(){
+ if(!isClip())return '';
+ if(realActive&&videoStage===stage&&Number.isFinite(video.currentTime)){
+  if(stage==='topic'){return topicCaptions.find(c=>video.currentTime>=c[0]&&video.currentTime<c[1])?.[2]||''}
+  if(Number.isFinite(video.duration)&&video.duration>0){const total=clips[stage].reduce((n,t)=>n+t.split(/\s+/).length,0);let cumul=0;const progress=video.currentTime/video.duration*total;for(const t of clips[stage]){cumul+=t.split(/\s+/).length;if(progress<cumul)return t}return clips[stage].at(-1)}
+ }
+ return clips[stage][line]||'';
+}
+function placeVideo(){const studentView=stage==='confirm'||stage==='record';const dest=studentView?$('thumb').querySelector('.studio'):$('studio');if(dest&&video.parentNode!==dest)dest.append(video);document.querySelectorAll('.studio').forEach(x=>x.classList.toggle('has-real',x===dest&&!video.hidden))}
+function clearMedia(){videoLoadId++;video.pause();video.onended=null;video.onerror=null;video.onloadedmetadata=null;video.onloadeddata=null;video.ontimeupdate=null;video.onplaying=null;video.onwaiting=null;video.hidden=true;video.removeAttribute('src');video.load();realActive=false;videoStage='';$('mediaAlert').hidden=true;placeVideo()}
+function mediaError(title,description){mediaMessage='Original clip unavailable / blocked';$('mediaAlertTitle').textContent=title;$('mediaAlertText').textContent=description;$('mediaAlert').hidden=false;update()}
+function playReal(){
+ if(!realActive||!running||paused||inspecting)return;
+ $('mediaAlert').hidden=true;const id=videoLoadId;video.muted=muted;
+ video.play().catch(()=>{if(id!==videoLoadId||paused||!running||document.hidden)return;mediaError('Play examiner video','Tap Play to continue. The exam timer is not running.')});
+}
+function loadReal(s,play){
+ const sources=videoSources[s];if(!sources?.length)return;
+ clearMedia();realActive=true;videoStage=s;sourceIndex=0;mediaMessage='Loading original video…';video.hidden=false;placeVideo();const id=++videoLoadId;
+ const load=()=>{if(id!==videoLoadId)return;video.src=sources[sourceIndex];video.load();if(play)playReal()};
+ video.onerror=()=>{if(id!==videoLoadId)return;if(++sourceIndex<sources.length){load();return}video.hidden=true;placeVideo();mediaError('Original video is unavailable','Retry after the media file is available, or choose the explicit demo fallback. No exam timer has started.');};
+ video.onloadedmetadata=()=>{if(id!==videoLoadId)return;video.hidden=false;mediaMessage='Original video · '+Math.round(video.duration)+'s';placeVideo();update()};
+ video.onloadeddata=()=>{if(id!==videoLoadId)return;video.hidden=false;placeVideo();update()};
+ video.ontimeupdate=()=>{if(id===videoLoadId&&stage===s&&mode==='training'&&!$('caption').hidden)$('caption').textContent=captionText()};
+ video.onplaying=()=>{if(id!==videoLoadId)return;$('mediaAlert').hidden=true;mediaMessage='Playing original video';update()};
+ video.onwaiting=()=>{if(id!==videoLoadId)return;mediaMessage='Buffering original video…';$('mediaStatus').textContent=mediaMessage};
+ video.onended=()=>{if(id!==videoLoadId||stage!==s||!running||paused||inspecting)return;mediaMessage='Original video finished';advance()};
+ load();update();
+}
+function showDemo(){clearMedia();fallbackStage=stage;mediaMessage='Simulation · not original video';line=0;update();if(isClip()&&running&&!paused&&!inspecting)beginLine()}
+$('retryVideo').addEventListener('click',()=>{if(!isClip())return;if(video.error||video.hidden)loadReal(stage,running&&!paused&&!inspecting);else playReal()});
+$('useDemo').addEventListener('click',showDemo);
 const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 const seconds=()=>Math.max(0,Math.ceil(remaining));
 const isClip=()=>Object.hasOwn(clips,stage);
@@ -87,7 +140,7 @@ function update(){
  $('app').dataset.stage=stage;$('app').dataset.mode=mode;$('app').dataset.recording=String(stage==='record'&&running&&!paused);
  $('studio').hidden=isStudent;$('studio').classList.toggle('with-caption',captionOn);$('student').hidden=!isStudent;
  const wanted=isStudent?'examiner':'student';if(wanted!==thumbType){$('thumb').innerHTML=isStudent?examinerThumb:studentImg;thumbType=wanted}
- $('caption').hidden=!captionOn;$('caption').textContent=captionOn?clips[stage][line]:'';
+ $('caption').hidden=!captionOn;$('caption').textContent=captionOn?captionText():'';placeVideo();$('mediaStatus').textContent=mediaMessage;
  $('card').hidden=!showCard;$('prepTimer').innerHTML=clock+'<span>Time to think '+fmt(stage==='topic'?60:seconds())+'</span>';
  $('recordTimer').hidden=stage!=='record';$('recordTimer').innerHTML=clock+'<span>You Have '+fmt(seconds())+'</span>';
  $('actionBand').hidden=!isStudent;$('continue').hidden=stage!=='confirm';$('continue').disabled=stage!=='confirm'||!running||paused||inspecting;
@@ -106,27 +159,28 @@ function beginLine(){
  if(!$('voice').checked||muted||!('speechSynthesis'in window)||!running||paused)return;
  const mine=++generation;try{const u=new SpeechSynthesisUtterance(clips[stage][line]);u.lang='en-GB';u.rate=1;utterance=u;clipDuration=Math.max(clipDuration,clips[stage][line].split(/\s+/).length/2.1+4);u.onend=()=>{if(mine===generation)clipDone=true};u.onerror=()=>{if(mine===generation)clipDone=true};window.speechSynthesis.speak(u)}catch{clipDone=true}
 }
-function enter(s){cancelVoice();stage=s;line=0;elapsed=0;clipDone=false;remaining=s==='prep'?60:s==='record'?120:0;last=0;update();if(isClip()&&running&&!paused)beginLine()}
+function enter(s){cancelVoice();video.pause();stage=s;line=0;elapsed=0;clipDone=false;fallbackStage='';remaining=s==='prep'?60:s==='record'?120:0;last=0;$('mediaAlert').hidden=true;update();if(originalStage()){loadReal(s,running&&!paused&&!inspecting)}else if(isClip()){clearMedia();mediaMessage='Simulation · not original video';update();if(running&&!paused)beginLine()}else {mediaMessage=realActive?'Original examiner · paused frame':'Examiner preview';placeVideo();update()}}
 function advance(){if(next[stage])enter(next[stage]);else{running=false;stopFrame();cancelVoice();update()}}
 function tick(now){if(!running||paused||inspecting){frame=0;return}if(!last)last=now;const delta=Math.max(0,(now-last)/1000);last=now;
  if(stage==='prep'||stage==='record'){const prev=seconds();remaining=Math.max(0,remaining-delta*Number($('speed').value));if(remaining===0){advance()}else if(seconds()!==prev)update()}
- else if(isClip()){elapsed+=delta;if(clipDone||elapsed>=clipDuration){cancelVoice();if(line+1<clips[stage].length){line++;beginLine()}else advance()}}
+ else if(isClip()&&!realActive){elapsed+=delta;if(clipDone||elapsed>=clipDuration){cancelVoice();if(line+1<clips[stage].length){line++;beginLine()}else advance()}}
  if(running&&!paused)frame=requestAnimationFrame(tick)
 }
 function restart(){stopFrame();cancelVoice();paused=false;inspecting=false;running=true;$('inspect').value='';enter('intro');frame=requestAnimationFrame(tick)}
 $('start').addEventListener('click',restart);
 $('continue').addEventListener('click',()=>{if(stage==='confirm'&&running&&!paused&&!inspecting)advance()});
 $('mode').addEventListener('change',()=>{mode=$('mode').value;update()});
+$('mediaMode').addEventListener('change',()=>{mediaMode=$('mediaMode').value;$('voiceLabel').hidden=mediaMode!=='demo';restart()});
 $('speed').addEventListener('change',()=>{last=0;update()});
 $('inspect').addEventListener('change',()=>{const s=$('inspect').value;if(!s){restart();return}stopFrame();cancelVoice();running=false;paused=false;inspecting=true;enter(s)});
 $('voice').addEventListener('change',()=>{if(!$('voice').checked)cancelVoice()});
-$('mute').addEventListener('click',()=>{muted=!muted;$('mute').setAttribute('aria-pressed',String(muted));$('mute').setAttribute('aria-label',muted?'Unmute demo voice':'Mute demo voice');if(muted)cancelVoice()});
-function openExit(){if($('dialog').open)return;paused=running;stopFrame();cancelVoice();update();$('dialog').showModal()}
+$('mute').addEventListener('click',()=>{muted=!muted;$('mute').setAttribute('aria-pressed',String(muted));$('mute').setAttribute('aria-label',muted?'Unmute demo voice':'Mute demo voice');video.muted=muted;if(muted)cancelVoice()});
+function openExit(){if($('dialog').open)return;paused=running;stopFrame();cancelVoice();video.pause();update();$('dialog').showModal()}
 $('exit').addEventListener('click',openExit);$('menu').addEventListener('click',openExit);
-function stay(){if($('dialog').open)$('dialog').close();const was=paused;paused=false;last=0;update();if(was&&running){if(isClip())beginLine();frame=requestAnimationFrame(tick)}}
+function stay(){if($('dialog').open)$('dialog').close();const was=paused;paused=false;last=0;update();if(was&&running){if(isClip()){if(realActive)playReal();else beginLine()}frame=requestAnimationFrame(tick)}}
 $('stay').addEventListener('click',stay);$('dialog').addEventListener('cancel',e=>{e.preventDefault();stay()});
 $('confirmExit').addEventListener('click',()=>{$('dialog').close();running=false;paused=false;inspecting=false;stopFrame();cancelVoice();$('inspect').value='';enter('intro')});
-document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden)cancelVoice()});
+document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){cancelVoice();video.pause()}else if(running&&!paused&&!inspecting&&isClip()&&realActive){playReal()}});
 window.addEventListener('resize',update);
 enter('intro');
 })();
