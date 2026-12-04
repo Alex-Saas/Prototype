@@ -80,6 +80,21 @@ body{font-weight:400}.lab{background:#eef2f8}.labhead h1{font-size:23px}.app{max
 }
 .compare-card .xbanner{margin-bottom:0}
 @media(max-width:600px){.compare-card{padding:10px 6px}.comparison{padding:0 7px}.compare-title{padding-inline:4px}.compare-title strong{font-size:12px}.compare-title span{font-size:10px}.compare-title .lab-button{font-size:10px!important}.compare-head{flex-wrap:wrap}.compare-surface{padding:8px}.compare-head h2{font-size:16px}.design-tools{align-items:start}.review-tools .review-group{gap:5px}}
+
+/* Keep the compact option genuinely different: text-link beside copy on mobile. */
+@container preview (max-width:680px){
+ .xb-b:not(.xb-direct):not(.xb-return){grid-template-columns:20px minmax(0,1fr) auto 28px;grid-template-areas:"mark copy tail close";gap:5px;padding:7px 6px}
+ .xb-b:not(.xb-direct):not(.xb-return) .xb-tail{align-self:center}
+ .xb-b:not(.xb-direct):not(.xb-return) .xb-action{font-size:11px;white-space:normal;max-width:75px;min-width:54px;text-align:center}
+ .xb-b:not(.xb-direct):not(.xb-return) .xb-close{width:28px}
+ .xb-c .xb-copy>strong{font-size:13px}
+}
+@container bannerpreview (max-width:680px){
+ .xb-b:not(.xb-direct):not(.xb-return){grid-template-columns:20px minmax(0,1fr) auto 28px;grid-template-areas:"mark copy tail close";gap:5px;padding:7px 6px}
+ .xb-b:not(.xb-direct):not(.xb-return) .xb-tail{align-self:center}
+ .xb-b:not(.xb-direct):not(.xb-return) .xb-action{font-size:11px;white-space:normal;max-width:75px;min-width:54px;text-align:center}
+ .xb-b:not(.xb-direct):not(.xb-return) .xb-close{width:28px}
+}
 </style></head>
 <body>
 <header class="lab"><div class="labhead"><div><h1>مختبر تصاميم البانرات</h1><p>أربعة تصاميم لكل حالة · اختر الجهاز وقارن المقاسات الفعلية ثم جرّب التصميم داخل الصفحة.</p></div><span class="pill">Design exploration · 20 options</span></div>
@@ -109,7 +124,7 @@ const cases={
 };
 const routes=['dashboard','tests','reports','result','pricing','checkout','gospeak','profile','exam'];
 const plans=[{id:'success',name:'باقة النجاح المتكامل',sub:'تبي تتدرب بهدوء وتبني مستواك بثبات',label:'الخيار الأذكى',icon:'▣',normal:849,discount:499,days:'مدة الاشتراك 3 شهور'},{id:'fast',name:'باقة التدريب السريع',sub:'اختبارك قريب وتبي تجهز بأسرع وقت',label:'الأكثر اختيارًا',icon:'↗',normal:599,discount:399,days:'مدة الاشتراك شهر'},{id:'free',name:'الباقة المجانية',sub:'ودّك تتأكد إن GoIELTS تناسبك قبل الاشتراك',label:'جرّب قبل لا تدفع',icon:'☀',normal:0,discount:0,days:'جرّب قبل لا تدفع ولا ريال'}];
-let s;let device='desktop',comparisonOpen=false;const choices={result:'A',direct:'A',return:'A',renewal:'A',former:'A'};
+let s;let device='desktop',comparisonOpen=true;const choices={result:'A',direct:'A',return:'A',renewal:'A',former:'A'};
 function active(){return s.status==='active'&&Date.now()<s.deadline}
 function loyalty(){return s.status==='paid'||s.status==='former'}
 function renewalDue(){return s.status==='paid'&&s.subscriptionEnd>Date.now()&&s.subscriptionEnd-Date.now()<=10*86400000}
@@ -149,25 +164,25 @@ const designs={
 };
 const messages={
  result:{
- A:['كفو عليك! وهديتك علينا','خصم يصل إلى 41% على الباقات.','شوف هديتك'],
- B:['جهدك له هدية!','خصم يصل إلى 41% بعد نتيجتك.','شوف العرض'],
- C:['تستاهلها يا ذيب!','هديتك خصم على الباقات يصل إلى 41%.','افتح هديتك'],
- D:['كل خطوة تحسب!','نتيجتك جاهزة، وهديتك خصم يصل إلى 41%.','شوف هديتك']},
+ A:['كفو عليك! وهديتك علينا','خصم حتى 41%.','شوف هديتك'],
+ B:['جهدك له هدية!','خصم حتى 41%.','شوف العرض'],
+ C:['تستاهلها يا ذيب!','خصم حتى 41%.','افتح هديتك'],
+ D:['كل خطوة تحسب!','هديتك خصم حتى 41%.','شوف هديتك']},
  direct:{
- A:['يا هلا! جيت بوقتك','خصم يصل إلى 41% على الباقات.',''],
+ A:['يا هلا! جيت بوقتك','خصم حتى 41%.',''],
  B:['السعر الحلو صار لك!','عرض خاص يصل إلى 41%.',''],
  C:['يا زين هالفرصة!','خصم يصل إلى 41% على باقاتك.',''],
- D:['عرضك جاهز يا ذيب','خصم يصل إلى 41%، اختر باقتك على راحتك.','']},
+ D:['عرضك جاهز يا ذيب','خصم حتى 41%.','']},
  return:{
- A:['خصمك للحين موجود!','عرضك يصل إلى 41%.','استفد من خصمك'],
+ A:['خصمك للحين موجود!','خصم حتى 41%.','استفد من خصمك'],
  B:['لا يطوّفك السعر الحلو!','خصم يصل إلى 41%.','شوف العرض'],
- C:['هديتك تنتظرك!','خصمك على الباقات يصل إلى 41%.','شوف الباقات'],
- D:['وقت العرض يمشي!','خصمك يصل إلى 41%، لا يطوّفك.','استفد من العرض']},
+ C:['هديتك تنتظرك!','خصم حتى 41%.','شوف الباقات'],
+ D:['وقت العرض يمشي!','خصم حتى 41%.','استفد من العرض']},
  renewal:{
  A:['دامك من ربعنا، سعرك باقي لك!','جدّد اشتراكك بسعر الولاء.','جدّد اشتراكك'],
  B:['قرب موعد التجديد!','سعرك الخاص محفوظ لك.','شوف الباقات'],
  C:['ولاؤك له سعر خاص','كمّل مشوارك بسعر الولاء.','جدّد الحين'],
- D:['كمّل المشوار يا ذيب!','جدّد بسعرك الخاص وواصل تدريبك.','جدّد اشتراكك']},
+ D:['كمّل المشوار يا ذيب!','جدّد بسعر الولاء.','جدّد اشتراكك']},
  former:{
  A:['يا هلا باللي رجع!','سعر الولاء باقي لك.','ارجع اشترك'],
  B:['وحشتنا!','ارجع بسعرك الخاص، بدون مهلة.','شوف الباقات'],
@@ -178,8 +193,8 @@ function humanRemaining(){
  const minutes=Math.max(0,Math.ceil((s.deadline-Date.now())/60000));
  if(minutes>=4320)return 'باقي 3 أيام على عرضك';
  const d=Math.floor(minutes/1440),hr=Math.floor((minutes%1440)/60);
- if(d){const name=d===1?'يوم':d===2?'يومين':d+' أيام';return 'باقي '+name+(hr?' و'+hr+' س':'')+' على عرضك'}
- if(minutes>=60)return 'باقي '+Math.floor(minutes/60)+' ساعة على عرضك';
+ if(d){const name=d===1?'يوم':d===2?'يومين':d+' أيام';return 'باقي '+name+(hr?' و'+(hr===1?'ساعة':hr===2?'ساعتين':hr+(hr<=10?' ساعات':' ساعة')):'')+' على عرضك'}
+ if(minutes>=60){const h=Math.floor(minutes/60);return 'باقي '+(h===1?'ساعة':h===2?'ساعتين':h+(h<=10?' ساعات':' ساعة'))+' على عرضك'}
  return 'باقي '+minutes+' دقيقة على عرضك';
 }
 function renewalRemaining(){
