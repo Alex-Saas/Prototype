@@ -423,7 +423,7 @@ $('rangeDays').addEventListener('click',e=>{
  else{draftTo=d;if(draftTo<draftFrom)[draftFrom,draftTo]=[draftTo,draftFrom];pickingEnd=false}
  renderRange();$('rangeDays').querySelector('[data-date="'+d+'"]').focus({preventScroll:true});
 });
-document.addEventListener('click',e=>{if(!$('rangePopup').hidden&&!$('customRange').contains(e.target)&&!$('period').contains(e.target))closeRange(true)});
+document.addEventListener('click',e=>{if(!$('rangePopup').hidden&&!e.composedPath().includes($('customRange'))&&!e.composedPath().includes($('period')))closeRange(true)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rangePopup').hidden){closeRange(true);($('customRange').hidden?$('period'):$('rangeToggle')).focus()}});
 function render(){
  const attempts=selected('attemptDate').filter(genuineAttempt),payments=selected('paymentDate').filter(confirmedPayment);
